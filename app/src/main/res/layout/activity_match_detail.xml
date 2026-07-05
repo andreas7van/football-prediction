@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollMatchDetail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/pl_primary_dark">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/containerMatchDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Λογότυπο & όνομα γηπεδούχου -->
+
+        <ImageView
+            android:id="@+id/imageViewDetailHomeLogo"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="Λογότυπο γηπεδούχου"
+            android:scaleType="centerInside"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textViewDetailHomeTeam"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Home Team"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            app:layout_constraintStart_toStartOf="@id/imageViewDetailHomeLogo"
+            app:layout_constraintEnd_toStartOf="@+id/textViewVsDetail"
+            app:layout_constraintTop_toBottomOf="@id/imageViewDetailHomeLogo" />
+
+        <!-- "vs" στο κέντρο -->
+
+        <TextView
+            android:id="@+id/textViewVsDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="vs"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            app:layout_constraintStart_toEndOf="@id/textViewDetailHomeTeam"
+            app:layout_constraintEnd_toStartOf="@+id/textViewDetailAwayTeam"
+            app:layout_constraintTop_toTopOf="@id/textViewDetailHomeTeam"
+            app:layout_constraintBottom_toBottomOf="@id/textViewDetailHomeTeam" />
+
+        <!-- Λογότυπο & όνομα φιλοξενούμενου -->
+
+        <ImageView
+            android:id="@+id/imageViewDetailAwayLogo"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="Λογότυπο φιλοξενούμενου"
+            android:scaleType="centerInside"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textViewDetailAwayTeam"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="end"
+            android:text="Away Team"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="@id/imageViewDetailAwayLogo"
+            app:layout_constraintStart_toEndOf="@id/textViewVsDetail"
+            app:layout_constraintTop_toBottomOf="@id/imageViewDetailAwayLogo" />
+
+        <!-- Ημερομηνία αγώνα -->
+
+        <TextView
+            android:id="@+id/textViewDetailDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="2024-05-12"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/textViewDetailHomeTeam"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Κάρτα Πιθανοτήτων 1-X-2 με ProgressBars -->
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardViewProbabilities"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
+            app:cardUseCompatPadding="true"
+            app:layout_constraintTop_toBottomOf="@id/textViewDetailDate"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/textViewProbabilitiesTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Πιθανότητες αποτελέσματος"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:background="#DDDDDD" />
+
+                <!-- Home Win Row -->
+                <TextView
+                    android:id="@+id/textViewHomeWinProbability"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Νίκη γηπεδούχου: 45.0%"
+                    android:textSize="14sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressHomeWin"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="4dp"
+                    android:max="100"
+                    android:progress="0" />
+
+                <!-- Draw Row -->
+                <TextView
+                    android:id="@+id/textViewDrawProbability"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Ισοπαλία: 28.0%"
+                    android:textSize="14sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressDraw"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="4dp"
+                    android:max="100"
+                    android:progress="0" />
+
+                <!-- Away Win Row -->
+                <TextView
+                    android:id="@+id/textViewAwayWinProbability"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Νίκη φιλοξενούμενου: 27.0%"
+                    android:textSize="14sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressAwayWin"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="4dp"
+                    android:max="100"
+                    android:progress="0" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Πιθανότερο αποτέλεσμα -->
+
+        <TextView
+            android:id="@+id/textViewMostLikelyOutcome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Πιθανότερο αποτέλεσμα: Νίκη γηπεδούχου"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintTop_toBottomOf="@id/cardViewProbabilities"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Κάρτα Ιστορικό Αναμετρήσεων (Head-to-Head) -->
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardViewHeadToHead"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
+            app:cardUseCompatPadding="true"
+            app:layout_constraintTop_toBottomOf="@id/textViewMostLikelyOutcome"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/textViewHeadToHeadTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ιστορικό αναμετρήσεων"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:background="#DDDDDD" />
+
+                <TextView
+                    android:id="@+id/textViewHeadToHeadTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Συνολικά παιχνίδια: -"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/textViewHeadToHeadHomeWins"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Νίκες γηπεδούχου: -"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/textViewHeadToHeadDraws"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Ισοπαλίες: -"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/textViewHeadToHeadAwayWins"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Νίκες φιλοξενούμενου: -"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

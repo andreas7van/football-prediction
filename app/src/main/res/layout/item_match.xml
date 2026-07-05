@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardCornerRadius="12dp"
+    app:cardUseCompatPadding="true"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Επάνω σειρά: λογότυπα + ονόματα -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Γηπεδούχος -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/imageViewHomeLogo"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:contentDescription="Λογότυπο γηπεδούχου"
+                    android:scaleType="centerInside" />
+
+                <TextView
+                    android:id="@+id/textViewHomeTeam"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Home"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/pl_text_primary" />
+            </LinearLayout>
+
+            <!-- VS -->
+            <TextView
+                android:id="@+id/textViewVs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="6dp"
+                android:text="vs"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/pl_text_primary" />
+
+            <!-- Φιλοξενούμενος -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical|end">
+
+                <TextView
+                    android:id="@+id/textViewAwayTeam"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="Away"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/pl_text_primary" />
+
+                <ImageView
+                    android:id="@+id/imageViewAwayLogo"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:contentDescription="Λογότυπο φιλοξενούμενου"
+                    android:scaleType="centerInside" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Ημερομηνία κάτω, πιο μικρή -->
+        <TextView
+            android:id="@+id/textViewMatchDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="2024-08-16"
+            android:textSize="13sp"
+            android:textColor="@color/pl_text_secondary" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

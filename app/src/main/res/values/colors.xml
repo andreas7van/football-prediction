@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Premier League palette -->
+    <color name="pl_primary">#3C1053</color>        <!-- σκούρο μωβ -->
+    <color name="pl_primary_dark">#250734</color>   <!-- πιο σκούρο για status bar -->
+    <color name="pl_accent">#E90052</color>         <!-- φούξια accent -->
+    <color name="pl_background">#F5F5F5</color>     <!-- γκρι φόντο -->
+    <color name="pl_card">#FFFFFF</color>          <!-- κάρτες -->
+    <color name="pl_text_primary">#212121</color>
+    <color name="pl_text_secondary">#666666</color>
+
+    <!-- Κλασικά AppCompat ονόματα -->
+    <color name="colorPrimary">@color/pl_primary</color>
+    <color name="colorPrimaryDark">@color/pl_primary_dark</color>
+    <color name="colorAccent">@color/pl_accent</color>
+
+</resources>
